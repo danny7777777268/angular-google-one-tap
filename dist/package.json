@@ -1,0 +1,39 @@
+{
+  "name": "angular-google-one-tap",
+  "version": "1.0.0",
+  "description": "Minimal Google One Tap sign-in component for Angular",
+  "author": "Stockbase",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/danny7777777268/angular-google-one-tap"
+  },
+  "keywords": [
+    "angular",
+    "google one tap",
+    "google auth",
+    "google oauth",
+    "authentication",
+    "angular auth",
+    "google identity"
+  ],
+  "peerDependencies": {
+    "@angular/common": ">=15.0.0",
+    "@angular/core": ">=15.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.6.0"
+  },
+  "module": "fesm2022/angular-google-one-tap.mjs",
+  "typings": "index.d.ts",
+  "exports": {
+    "./package.json": {
+      "default": "./package.json"
+    },
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./fesm2022/angular-google-one-tap.mjs"
+    }
+  },
+  "sideEffects": false
+}
