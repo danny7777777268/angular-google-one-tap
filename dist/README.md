@@ -1,14 +1,70 @@
-Angular Google One Tap
+# Angular Google One Tap
 
-Minimal, dependency-free Google One Tap sign-in component for Angular applications.
+Minimal, dependency-free **Google One Tap** sign-in component for **Angular** applications.
 
-Designed for startups, SaaS products, and production systems that need fast, secure Google authentication with minimal setup and maximum conversion.
+Designed for **startups, SaaS products, and production systems** that need fast, secure Google authentication with minimal setup and maximum conversion.
 
-✔ Automatically loads Google Identity Services
-✔ Works with Angular 15+, standalone components, Vite, Nx
-✔ No build step, no extra SDKs
-✔ Backend-agnostic (works with any stack)
-✔ Lightweight, auditable, and secure
+✔ Automatically loads Google Identity Services  
+✔ Works with **Angular 15+**, standalone components, Vite, Nx  
+✔ No extra SDKs, no UI rendering  
+✔ Backend-agnostic (works with any stack)  
+✔ Lightweight, auditable, and secure  
+
+---
+
+## Production Note (Important)
+
+> **Note:** Google One Tap was tested and confirmed to work in **production environments**.  
+> It may not function correctly in **local development environments**, depending on HTTPS availability, browser privacy settings, and Google account state.  
+>  
+> This is a **Google platform constraint**, not a library issue.
+
+---
+
+## Repository
+
+Source code and issues are available on GitHub:
+
+🔗 https://github.com/danny7777777268/angular-google-one-tap
+
+---
+
+## Why Angular Google One Tap
+
+Modern Angular applications need **frictionless authentication**.
+
+Google One Tap significantly improves sign-in conversion, especially for:
+- mobile users
+- returning users
+- password-fatigued users
+
+This package focuses on:
+
+- **Performance** — zero unnecessary dependencies  
+- **Security** — Google ID tokens are never stored on the client  
+- **Simplicity** — one component, minimal configuration  
+- **Control** — backend verification is fully under your control  
+
+Ideal for:
+- SaaS platforms  
+- AI & fintech startups  
+- Marketplaces  
+- Consumer applications  
+- Enterprise dashboards  
+
+---
+
+## Installation
+
+Using npm:
+
+```bash
+npm install angular-google-one-tap
+
+Using yarn:
+
+yarn add angular-google-one-tap
+
 
 ---
 
@@ -18,75 +74,9 @@ Note: In our case, Google One Tap was tested and confirmed to work in production
 
 ----
 
-
-
-Repository
-
-Source code and issues are available on GitHub:
-
-🔗 https://github.com/danny7777777268/angular-google-one-tap
-
-Why Angular Google One Tap
-
-Modern Angular applications need frictionless authentication.
-
-Google One Tap dramatically improves sign-in conversion, especially for:
-
-mobile users
-
-returning users
-
-password-fatigued users
-
-This package focuses on:
-
-Performance – zero unnecessary dependencies
-
-Security – Google tokens are never stored on the client
-
-Simplicity – one component, minimal configuration
-
-Control – backend verification is fully under your control
-
-Ideal for:
-
-SaaS platforms
-
-AI & fintech startups
-
-Marketplaces
-
-Consumer applications
-
-Enterprise dashboards
-
-Production Note (Important)
-
-Google One Tap was tested and confirmed to work in production environments.
-
-It may not function correctly in local development due to:
-
-HTTPS requirements
-
-browser privacy settings
-
-Google account state
-
-This is a Google constraint, not a library issue.
-
-Installation
-
-Using npm:
-
-npm install angular-google-one-tap
-
-
-Using yarn:
-
-yarn add angular-google-one-tap
-
 Angular Usage Example
 Template
+
 <google-one-tap
   [clientId]="clientId"
   authUrl="https://test.com:3030/api/auth/google"
@@ -94,7 +84,10 @@ Template
   (error)="onError($event)"
 ></google-one-tap>
 
+
+
 Standalone Component Setup (Angular 15+)
+
 import { Component } from "@angular/core";
 import { GoogleOneTapComponent } from "angular-google-one-tap";
 
@@ -106,7 +99,7 @@ import { GoogleOneTapComponent } from "angular-google-one-tap";
 })
 export class AppComponent {
   clientId =
-    "1069733618933-l16p80mjginu8ok80lbvfrt7tq142jro.apps.googleusercontent.com";
+    "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com";
 
   onSignedIn(data: any) {
     console.log("User:", data.user);
@@ -118,18 +111,23 @@ export class AppComponent {
 }
 
 
-✅ Works perfectly with Angular standalone components
+✅ Fully compatible with Angular standalone components
 ✅ No NgModule required
 
 Component Inputs & Outputs
-Name	Type	Required	Description
-clientId	string	✅	Google OAuth Web Client ID
-authUrl	string	✅	Backend endpoint to verify Google ID token
-signedIn	EventEmitter<any>	❌	Emits user data on successful login
-error	EventEmitter<Error>	❌	Emits error events
-headers	object	❌	Custom headers for auth request
-autoSelect	boolean	❌	Auto sign-in returning users
-cancelOnTapOutside	boolean	❌	Prevent dismissal on outside click
+
+| Name                 | Type                  | Required | Description                                  |
+| -------------------- | --------------------- | -------- | -------------------------------------------- |
+| `clientId`           | `string`              | ✅        | Google OAuth Web Client ID                   |
+| `authUrl`            | `string`              | ✅        | Backend endpoint to verify Google ID token   |
+| `signedIn`           | `EventEmitter<any>`   | ❌        | Emits user data on successful authentication |
+| `error`              | `EventEmitter<Error>` | ❌        | Emits authentication errors                  |
+| `headers`            | `object`              | ❌        | Custom headers for auth request              |
+| `autoSelect`         | `boolean`             | ❌        | Automatically sign in returning users        |
+| `cancelOnTapOutside` | `boolean`             | ❌        | Prevent dismissal on outside click           |
+
+
+
 Backend Example (Node.js / Express)
 
 Use this example to securely verify Google ID tokens on your server.
@@ -173,17 +171,15 @@ app.post("/api/auth/google", async (req, res) => {
   }
 });
 
+
 Security Model
 
 This package follows OAuth best practices:
 
-❌ No tokens in localStorage
-
-❌ No tokens in sessionStorage
-
+❌ No tokens stored in localStorage
+❌ No tokens stored in sessionStorage
 ✅ Google ID token sent directly to backend
-
-✅ You control verification, sessions, cookies, and lifecycle
+✅ Full control over verification, sessions, cookies, and user lifecycle
 
 Perfect for fintech, SaaS, and enterprise-grade systems.
 
@@ -205,16 +201,18 @@ Fully compatible with Angular Strict Mode
 
 Safe change detection
 
-No zone hacks
+No Zone.js hacks
 
-Works in client-side rendering
+Client-side rendering friendly
 
 CORS (Common Issue & How to Fix It)
 
 Google One Tap itself does not cause CORS issues.
-CORS errors happen when your Angular frontend sends the token to your backend.
+CORS errors occur when your frontend sends the Google ID token to your backend.
 
-Recommended CORS Setup
+Recommended Backend CORS Setup
+
+
 import cors from "cors";
 
 app.use(cors({
@@ -228,6 +226,7 @@ app.use(cors({
 
 
 ⚠️ If credentials: true is enabled, you cannot use origin: "*".
+Browsers will block the request.
 
 SEO Keywords
 
@@ -246,7 +245,7 @@ This project is sponsored and maintained by Stockbase.
 
 🔗 https://stockbase.pro
 
-Stockbase is building next-generation financial and AI-driven platforms, focused on speed, security, and exceptional user experience.
+Stockbase builds next-generation game-based, financial, and AI-driven platforms, focused on speed, security, and exceptional user experience.
 
 License
 

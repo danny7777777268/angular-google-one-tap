@@ -1,6 +1,6 @@
 {
   "name": "angular-google-one-tap",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Minimal Google One Tap sign-in component for Angular",
   "author": "Stockbase",
   "license": "MIT",
